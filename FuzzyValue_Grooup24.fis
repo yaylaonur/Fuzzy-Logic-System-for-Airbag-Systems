@@ -1,0 +1,84 @@
+[System]
+Name='FuzyySunum'
+Type='mamdani'
+Version=2.0
+NumInputs=3
+NumOutputs=1
+NumRules=36
+AndMethod='min'
+OrMethod='max'
+ImpMethod='min'
+AggMethod='max'
+DefuzzMethod='centroid'
+
+[Input1]
+Name='Velocity'
+Range=[40 150]
+NumMFs=3
+MF1='City':'trapmf',[40 40 50 70]
+MF2='Highway':'trapmf',[60 80 110 130]
+MF3='Overspeed':'trapmf',[115 125 150 150]
+
+[Input2]
+Name='Weight'
+Range=[50 100]
+NumMFs=4
+MF1='Light':'trapmf',[50 50 52 60]
+MF2='Below Average':'trapmf',[55 63 71 79]
+MF3='Average':'trapmf',[71 76 84 92]
+MF4='Heavy':'trapmf',[84 92 100 100]
+
+[Input3]
+Name='Distance'
+Range=[50 80]
+NumMFs=3
+MF1='Near ':'trapmf',[50 50 55 60]
+MF2='Far':'trapmf',[55 61.25 68.75 75]
+MF3='Empty':'trapmf',[70 77.5 80 80]
+
+[Output1]
+Name='Inflation Speed'
+Range=[0 200]
+NumMFs=4
+MF1='Null':'trapmf',[0 0 20 60]
+MF2='Lvl1':'trapmf',[20 50 80 120]
+MF3='Lvl2':'trapmf',[80 120 150 180]
+MF4='Lvl3':'trapmf',[150 180 200 200]
+
+[Rules]
+1 1 1, 2 (1) : 1
+2 1 1, 2 (1) : 1
+3 1 1, 3 (1) : 1
+1 2 1, 1 (1) : 1
+2 2 1, 2 (1) : 1
+3 2 1, 3 (1) : 1
+1 3 1, 2 (1) : 1
+2 3 1, 3 (1) : 1
+3 3 1, 3 (1) : 1
+1 4 1, 2 (1) : 1
+2 4 1, 3 (1) : 1
+3 4 1, 3 (1) : 1
+1 1 2, 3 (1) : 1
+2 1 2, 4 (1) : 1
+3 1 2, 4 (1) : 1
+1 2 2, 3 (1) : 1
+2 2 2, 4 (1) : 1
+3 2 2, 4 (1) : 1
+1 3 2, 4 (1) : 1
+2 3 2, 4 (1) : 1
+3 3 2, 4 (1) : 1
+1 4 2, 4 (1) : 1
+2 4 2, 4 (1) : 1
+3 4 2, 4 (1) : 1
+1 1 3, 1 (1) : 1
+2 1 3, 1 (1) : 1
+3 1 3, 1 (1) : 1
+1 2 3, 1 (1) : 1
+2 2 3, 1 (1) : 1
+3 2 3, 1 (1) : 1
+1 3 3, 1 (1) : 1
+2 3 3, 1 (1) : 1
+3 3 3, 1 (1) : 1
+1 4 3, 1 (1) : 1
+2 4 3, 1 (1) : 1
+3 4 3, 1 (1) : 1
